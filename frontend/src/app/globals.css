@@ -1,0 +1,289 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-heading: var(--font-body), system-ui, sans-serif;
+  --font-sans: var(--font-body), system-ui, sans-serif;
+  --color-nav: var(--nav);
+  --color-nav-border: var(--nav-border);
+  --color-surface: var(--surface);
+  --color-viewer: var(--viewer);
+  --color-spark: var(--spark);
+  --color-icon-sun: var(--icon-sun);
+  --color-icon-moon: var(--icon-moon);
+  --color-icon-system: var(--icon-system);
+  --color-muted-text: var(--muted-text);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-foreground: var(--foreground);
+  --color-background: var(--background);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+/* Semantic design tokens. Light and dark share the same names. */
+:root {
+  --background: #f7f8fa;
+  --foreground: #202b3a;
+  --surface: #ffffff;
+  --card: #ffffff;
+  --card-foreground: #202b3a;
+  --popover: #ffffff;
+  --popover-foreground: #202b3a;
+  --primary: #1f3a5f;
+  --primary-foreground: #f7f8fa;
+  --secondary: #eef1f5;
+  --secondary-foreground: #202b3a;
+  --muted: #eef1f5;
+  --muted-foreground: #586579;
+  --muted-text: #8490a0;
+  --accent: #2f6fb5;
+  --accent-foreground: #ffffff;
+  --destructive: #c0392b;
+  --border: #e2e7ee;
+  --input: #dbe1e9;
+  --ring: #2f6fb5;
+  --nav: rgb(255 255 255 / 0.72);
+  --nav-border: #e2e7ee;
+  --viewer: #eef1f5;
+  --spark: #2f6fb5;
+  --shadow-soft: 0 10px 30px -12px rgb(32 43 58 / 0.18);
+  --glass: rgb(255 255 255 / 0.55);
+  --glass-hi: rgb(255 255 255 / 0.8);
+  --glass-edge: rgb(255 255 255 / 0.9);
+  --glass-border: rgb(255 255 255 / 0.65);
+  --glass-depth:
+    0 18px 40px -18px rgb(32 43 58 / 0.28), 0 2px 6px rgb(32 43 58 / 0.06);
+  --glow: rgb(47 111 181 / 0.16);
+  --icon-sun: #f59e0b;
+  --icon-moon: #4f6fd1;
+  --icon-system: #6366f1;
+  --radius: 0.75rem;
+  --chart-1: #2f6fb5;
+  --chart-2: #586579;
+  --chart-3: #8490a0;
+  --chart-4: #1f3a5f;
+  --chart-5: #202b3a;
+  --sidebar: #ffffff;
+  --sidebar-foreground: #202b3a;
+  --sidebar-primary: #1f3a5f;
+  --sidebar-primary-foreground: #f7f8fa;
+  --sidebar-accent: #eef1f5;
+  --sidebar-accent-foreground: #202b3a;
+  --sidebar-border: #e2e7ee;
+  --sidebar-ring: #2f6fb5;
+}
+
+.dark {
+  --background: #050506;
+  --foreground: #f2f3f5;
+  --surface: #0b0b0e;
+  --card: #0f0f13;
+  --card-foreground: #f2f3f5;
+  --popover: #15151a;
+  --popover-foreground: #f2f3f5;
+  --primary: #f2f3f5;
+  --primary-foreground: #050506;
+  --secondary: #0b0b0e;
+  --secondary-foreground: #f2f3f5;
+  --muted: #0f0f13;
+  --muted-foreground: #a3a7b0;
+  --muted-text: #7d818b;
+  --accent: #69a8e8;
+  --accent-foreground: #050506;
+  --destructive: #f08a7e;
+  --border: #1e1f26;
+  --input: #272932;
+  --ring: #69a8e8;
+  --nav: rgb(10 10 13 / 0.7);
+  --nav-border: #1e1f26;
+  --viewer: #0b0b0e;
+  --spark: #bfe0ff;
+  --shadow-soft: 0 14px 40px -14px rgb(0 0 0 / 0.8);
+  --glass: rgb(255 255 255 / 0.035);
+  --glass-hi: rgb(255 255 255 / 0.075);
+  --glass-edge: rgb(255 255 255 / 0.16);
+  --glass-border: rgb(255 255 255 / 0.09);
+  --glass-depth: 0 22px 50px -20px rgb(0 0 0 / 0.9), 0 2px 8px rgb(0 0 0 / 0.5);
+  --glow: rgb(105 168 232 / 0.14);
+  --icon-sun: #fbbf24;
+  --icon-moon: #bfdcff;
+  --icon-system: #a5b4fc;
+  --chart-1: #69a8e8;
+  --chart-2: #a3a7b0;
+  --chart-3: #7d818b;
+  --chart-4: #15151a;
+  --chart-5: #f2f3f5;
+  --sidebar: #0b0b0e;
+  --sidebar-foreground: #f2f3f5;
+  --sidebar-primary: #69a8e8;
+  --sidebar-primary-foreground: #050506;
+  --sidebar-accent: #15151a;
+  --sidebar-accent-foreground: #f2f3f5;
+  --sidebar-border: #1e1f26;
+  --sidebar-ring: #69a8e8;
+  color-scheme: dark;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  /* Ambient colour behind the page so the glass has something to refract. */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+      radial-gradient(55% 45% at 12% 8%, var(--glow), transparent 70%),
+      radial-gradient(45% 40% at 90% 55%, var(--glow), transparent 70%),
+      radial-gradient(50% 40% at 30% 100%, var(--glow), transparent 70%);
+  }
+  body {
+    @apply bg-background text-foreground font-sans text-base leading-relaxed;
+    transition:
+      background-color 0.3s ease,
+      color 0.3s ease;
+  }
+  html {
+    @apply scroll-smooth font-sans;
+  }
+  /* Long unbroken words (or URLs) must wrap instead of widening grid columns. */
+  main {
+    overflow-wrap: anywhere;
+  }
+  /* A grid with only responsive column utilities still needs a shrinkable single column on mobile. */
+  .grid[class*="md:grid-cols"]:not([class~="grid-cols-1"]),
+  .grid[class*="lg:grid-cols"]:not([class~="grid-cols-1"]),
+  .grid[class*="sm:grid-cols"]:not([class~="grid-cols-1"]) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-heading font-semibold;
+    letter-spacing: -0.015em;
+    line-height: 1.12;
+  }
+}
+
+@layer components {
+  /* 3D glass: translucent sheen, bright top edge, layered depth shadow. */
+  .glass,
+  .card-surface {
+    background: linear-gradient(145deg, var(--glass-hi), var(--glass));
+    -webkit-backdrop-filter: blur(18px) saturate(160%);
+    backdrop-filter: blur(18px) saturate(160%);
+    border: 1px solid var(--glass-border);
+    box-shadow:
+      inset 0 1px 0 var(--glass-edge),
+      inset 0 -1px 0 rgb(0 0 0 / 0.08),
+      var(--glass-depth);
+  }
+  .glass[data-scrolled="true"] {
+    box-shadow:
+      inset 0 1px 0 var(--glass-edge),
+      inset 0 -1px 0 rgb(0 0 0 / 0.1),
+      0 24px 50px -16px rgb(0 0 0 / 0.35);
+  }
+  .glass-lift {
+    transition:
+      transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 0.4s ease;
+    transform-style: preserve-3d;
+  }
+  .glass-lift:hover {
+    transform: perspective(900px) translateY(-5px) rotateX(2deg);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .glass-lift:hover {
+      transform: none;
+    }
+  }
+  .section-label {
+    @apply text-muted-text text-xs font-medium tracking-[0.14em] uppercase;
+  }
+  .container-page {
+    @apply mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-12;
+  }
+  .blueprint-grid {
+    background-image:
+      linear-gradient(to right, var(--border) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--border) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+  /* Fluid type scale: one source of truth for headings. */
+  .text-display {
+    font-size: clamp(2.4rem, 1.5rem + 3.9vw, 4.75rem);
+    line-height: 1.06;
+    letter-spacing: -0.025em;
+  }
+  .text-title {
+    font-size: clamp(1.75rem, 1.3rem + 2.2vw, 3rem);
+  }
+  .text-lead {
+    font-size: clamp(1.05rem, 1rem + 0.35vw, 1.25rem);
+    line-height: 1.7;
+  }
+  .card-surface {
+    @apply rounded-2xl;
+  }
+  .spark-trail {
+    animation: spark-trail var(--spark-duration, 9s) linear infinite;
+  }
+}
+
+@keyframes spark-trail {
+  from {
+    stroke-dashoffset: 0.12;
+  }
+  to {
+    stroke-dashoffset: -0.88;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  body {
+    transition: none;
+  }
+}

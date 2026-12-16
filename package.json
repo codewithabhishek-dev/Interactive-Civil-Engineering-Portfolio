@@ -1,0 +1,19 @@
+{
+  "name": "interactive-civil-engineering-portfolio",
+  "version": "0.1.0",
+  "private": true,
+  "workspaces": [
+    "frontend",
+    "sanity/engineering-projects"
+  ],
+  "scripts": {
+    "dev": "npm run dev -w frontend",
+    "build": "npm run build -w frontend",
+    "start": "npm run start -w frontend",
+    "lint": "npm run lint --workspaces",
+    "typecheck": "npm run typecheck --workspaces",
+    "format": "npm run format --workspaces",
+    "format:check": "npm run format:check --workspaces",
+    "sanity": "npm run sanity -w engineering-projects --"
+  }
+}
