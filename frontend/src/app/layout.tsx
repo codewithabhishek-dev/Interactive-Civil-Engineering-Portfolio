@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Manrope } from "next/font/google";
+import { Great_Vibes, Manrope } from "next/font/google";
 import type { ReactNode } from "react";
 import { getSiteIdentity } from "@/lib/site-identity";
 import { siteUrl } from "@/lib/site";
@@ -7,6 +7,11 @@ import { themeInitScript } from "@/lib/theme";
 import "./globals.css";
 
 const body = Manrope({ subsets: ["latin"], variable: "--font-body" });
+const script = Great_Vibes({
+  subsets: ["latin"],
+  weight: "400",
+  variable: "--font-script-face",
+});
 
 export async function generateMetadata(): Promise<Metadata> {
   const { name, settings, profile } = await getSiteIdentity();
@@ -27,7 +32,11 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" suppressHydrationWarning className={body.variable}>
+    <html
+      lang="en"
+      suppressHydrationWarning
+      className={`${body.variable} ${script.variable}`}
+    >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
         <noscript>

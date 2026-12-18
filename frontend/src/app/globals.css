@@ -6,6 +6,7 @@
 
 @theme inline {
   --font-heading: var(--font-body), system-ui, sans-serif;
+  --font-script: var(--font-script-face), cursive;
   --font-sans: var(--font-body), system-ui, sans-serif;
   --color-nav: var(--nav);
   --color-nav-border: var(--nav-border);
@@ -90,9 +91,9 @@
   --glass-depth:
     0 18px 40px -18px rgb(32 43 58 / 0.28), 0 2px 6px rgb(32 43 58 / 0.06);
   --glow: rgb(47 111 181 / 0.16);
-  --icon-sun: #f59e0b;
-  --icon-moon: #4f6fd1;
-  --icon-system: #6366f1;
+  --icon-sun: #ff9f0a;
+  --icon-moon: #5b5bf0;
+  --icon-system: #10b981;
   --radius: 0.75rem;
   --chart-1: #2f6fb5;
   --chart-2: #586579;
@@ -141,9 +142,9 @@
   --glass-border: rgb(255 255 255 / 0.09);
   --glass-depth: 0 22px 50px -20px rgb(0 0 0 / 0.9), 0 2px 8px rgb(0 0 0 / 0.5);
   --glow: rgb(105 168 232 / 0.14);
-  --icon-sun: #fbbf24;
-  --icon-moon: #bfdcff;
-  --icon-system: #a5b4fc;
+  --icon-sun: #ffd024;
+  --icon-moon: #8ab4ff;
+  --icon-system: #34d399;
   --chart-1: #69a8e8;
   --chart-2: #a3a7b0;
   --chart-3: #7d818b;

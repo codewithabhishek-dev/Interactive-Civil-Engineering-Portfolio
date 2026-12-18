@@ -96,11 +96,11 @@ npm run lint && npm run typecheck && npm run format:check && npm run build
 
 Environment variables live in `frontend/.env.local` (see `frontend/.env.example`):
 `NEXT_PUBLIC_SANITY_PROJECT_ID`, `NEXT_PUBLIC_SANITY_DATASET`, `NEXT_PUBLIC_SANITY_API_VERSION`, `NEXT_PUBLIC_SITE_URL`.
-Server-only: `SANITY_REVALIDATE_SECRET` (webhook), `RESEND_API_KEY`, `CONTACT_TO_EMAIL`, `CONTACT_FROM_EMAIL` (contact form).
+Server-only: `SANITY_REVALIDATE_SECRET` (webhook), `EMAILJS_SERVICE_ID`, `EMAILJS_TEMPLATE_ID`, `EMAILJS_PUBLIC_KEY`, `EMAILJS_PRIVATE_KEY` (contact form).
 
 ## Content management
 
 - **Add a project:** Studio → Projects → create. Fill in category, cover image, descriptions and (optional) challenges/solutions/tools. Tick "Featured" to show it on the homepage.
 - **Upload a 3D model:** open the project → "3D Model" tab → upload a `.glb`, tick "enabled". Floor selection and exploded view are not implemented; the viewer only offers rotate, zoom, pan, reset and fullscreen.
 - **Live updates:** create a Sanity webhook (filter `_type in ["profile","siteSettings","project","projectCategory","education","experience","expertise"]`, projection `{"type": _type}`) pointing to `POST /api/revalidate` with header `x-revalidate-secret: <SANITY_REVALIDATE_SECRET>`. Without it, pages refresh hourly.
-- **Contact form:** sends via Resend. Without the three contact variables the form shows a clear "not available" message.
+- **Contact form:** sends via the EmailJS REST API from the server. In EmailJS, create an email service and a template that uses `{{from_name}}`, `{{reply_to}}`, `{{subject}}` and `{{message}}`, then enable "Allow EmailJS API for non-browser applications" under Account > Security. Without the four EmailJS variables the form shows a clear "not available" message.

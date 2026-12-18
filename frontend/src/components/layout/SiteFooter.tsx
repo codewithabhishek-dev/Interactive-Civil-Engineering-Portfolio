@@ -6,8 +6,8 @@ const linkClass =
   "text-muted-foreground hover:text-accent focus-visible:ring-ring rounded-full px-3.5 py-1.5 text-sm font-medium transition-colors outline-none focus-visible:ring-2";
 
 /**
- * Compact floating footer that mirrors the navbar: same width, same three-zone
- * grid, so the name, links and contact line up with the navbar above.
+ * Full-width, borderless footer with a three-zone grid for the name, links and
+ * contact details.
  */
 export async function SiteFooter() {
   const { name, profile, settings, socialLinks } = await getSiteIdentity();
@@ -26,8 +26,8 @@ export async function SiteFooter() {
   ].filter(Boolean) as { label: string; href?: string; external?: boolean }[];
 
   return (
-    <footer className="mt-20 px-3 pb-3 sm:px-5 sm:pb-4">
-      <div className="glass mx-auto max-w-6xl rounded-2xl">
+    <footer className="mt-20">
+      <div className="glass rounded-none border-0">
         <div className="flex flex-col items-center gap-3 px-4 py-4 text-center sm:px-5 lg:grid lg:grid-cols-[1fr_auto_1fr] lg:gap-4 lg:pr-2 lg:text-left">
           <p className="truncate text-base font-semibold tracking-tight sm:text-lg">
             {name}
@@ -70,7 +70,7 @@ export async function SiteFooter() {
           )}
         </div>
 
-        <div className="border-border border-t px-4 py-2.5 sm:px-5">
+        <div className="px-4 py-2.5 sm:px-5">
           <p className="text-muted-foreground text-center text-xs lg:text-left">
             {settings?.copyrightText ??
               `© ${year} ${name}. All rights reserved.`}

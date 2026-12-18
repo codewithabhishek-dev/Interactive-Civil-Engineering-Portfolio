@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { contactSchema, fieldErrors } from "@/lib/validation/contact";
 
+const EMAILJS_ENDPOINT = "https://api.emailjs.com/api/v1.0/email/send";
 const WINDOW_MS = 10 * 60 * 1000;
 const MAX_REQUESTS_PER_WINDOW = 5;
 const recentRequests = new Map<string, number[]>();
@@ -16,22 +17,15 @@ function isRateLimited(key: string): boolean {
   return recent.length > MAX_REQUESTS_PER_WINDOW;
 }
 
-function escapeHtml(value: string): string {
-  return value
-    .replaceAll("&", "&amp;")
-    .replaceAll("<", "&lt;")
-    .replaceAll(">", "&gt;")
-    .replaceAll('"', "&quot;");
-}
-
 export async function POST(request: Request) {
-  const apiKey = process.env.RESEND_API_KEY;
-  const to = process.env.CONTACT_TO_EMAIL;
-  const from = process.env.CONTACT_FROM_EMAIL;
+  const serviceId = process.env.EMAILJS_SERVICE_ID;
+  const templateId = process.env.EMAILJS_TEMPLATE_ID;
+  const publicKey = process.env.EMAILJS_PUBLIC_KEY;
+  const privateKey = process.env.EMAILJS_PRIVATE_KEY;
 
-  if (!apiKey || !to || !from) {
+  if (!serviceId || !templateId || !publicKey || !privateKey) {
     console.error(
-      "[contact] RESEND_API_KEY, CONTACT_TO_EMAIL and CONTACT_FROM_EMAIL must be set.",
+      "[contact] EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, EMAILJS_PUBLIC_KEY and EMAILJS_PRIVATE_KEY must be set.",
     );
     return NextResponse.json(
       {
@@ -76,18 +70,20 @@ export async function POST(request: Request) {
   const { name, email, subject, message } = parsed.data;
 
   try {
-    const response = await fetch("https://api.resend.com/emails", {
+    const response = await fetch(EMAILJS_ENDPOINT, {
       method: "POST",
-      headers: {
-        Authorization: `Bearer ${apiKey}`,
-        "Content-Type": "application/json",
-      },
+      headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
-        from,
-        to,
-        reply_to: email,
-        subject: subject || `New portfolio enquiry from ${name}`,
-        html: `<p><strong>${escapeHtml(name)}</strong> (${escapeHtml(email)})</p><p>${escapeHtml(message).replaceAll("\n", "<br />")}</p>`,
+        service_id: serviceId,
+        template_id: templateId,
+        user_id: publicKey,
+        accessToken: privateKey,
+        template_params: {
+          from_name: name,
+          reply_to: email,
+          subject: subject || `New portfolio enquiry from ${name}`,
+          message,
+        },
       }),
     });
 
